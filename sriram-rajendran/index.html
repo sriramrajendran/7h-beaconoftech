@@ -23,34 +23,31 @@
     <style>
         :root {
             --primary: #1e40af;
-            --primary-light: #3b82f6;
+            --primary-light: #2563eb;
             --primary-lighter: #eff6ff;
-            --accent: #0e7490;
-            --accent-light: #22d3ee;
-            --accent-lighter: #ecfeff;
-            --teal: #0d9488;
-            --teal-lighter: #f0fdfa;
-            --warm: #f59e0b;
-            --warm-lighter: #fffbeb;
+            --accent: #0d6e5b;
+            --accent-light: #059669;
+            --secondary: #0e7490;
             --dark: #0f172a;
-            --text: #1e293b;
-            --text-secondary: #475569;
-            --text-muted: #94a3b8;
+            --text: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
             --surface: #ffffff;
             --surface-elevated: #ffffff;
-            --surface-tinted: #f8faff;
-            --border: rgba(15, 23, 42, 0.08);
+            --bg-secondary: #f8fafc;
+            --border: #e2e8f0;
             --border-hover: rgba(30, 64, 175, 0.25);
+            --gradient-accent: linear-gradient(135deg, #1e40af 0%, #0d6e5b 100%);
             --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.06);
-            --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
-            --shadow-lg: 0 12px 40px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.06);
-            --shadow-xl: 0 24px 64px rgba(15, 23, 42, 0.16);
-            --radius: 0.875rem;
-            --radius-lg: 1.25rem;
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.06), 0 2px 4px -1px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.03);
+            --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.06), 0 10px 10px -5px rgba(15, 23, 42, 0.03);
+            --radius: 0.75rem;
+            --radius-lg: 1rem;
         }
 
         body {
-            background: #f8fafc;
+            background: var(--surface);
             color: var(--text);
             font-family: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
             min-height: 100vh;
@@ -58,33 +55,28 @@
             font-size: 0.9375rem;
         }
 
-        /* Subtle background pattern */
-        body::before {
+        /* Glass navigation - executive style */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.25rem 0;
+            position: relative;
+        }
+
+        .glass-nav::before {
             content: '';
-            position: fixed;
+            position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            bottom: 0;
-            background: 
-                radial-gradient(ellipse at 15% 0%, rgba(30, 64, 175, 0.05) 0%, transparent 50%),
-                radial-gradient(ellipse at 85% 50%, rgba(14, 116, 144, 0.04) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 100%, rgba(13, 148, 136, 0.03) 0%, transparent 50%);
-            pointer-events: none;
-            z-index: -1;
-        }
-        
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(20px) saturate(180%);
-            -webkit-backdrop-filter: blur(20px) saturate(180%);
-            border-bottom: 1px solid var(--border);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-            padding: 0.25rem 0;
+            height: 2px;
+            background: var(--gradient-accent);
         }
 
         .navbar-brand {
-            font-family: 'Sora', sans-serif;
+            font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
             font-size: 1.1rem;
             color: var(--dark) !important;
@@ -141,16 +133,12 @@
         .group-header {
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 800;
-            font-size: 2rem;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 2px;
+            font-size: 1.75rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
             margin: 2rem 0 1rem;
             padding-bottom: 0.75rem;
-            border-bottom: 2px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
+            border-bottom: 1px solid var(--border);
         }
 
         .group-header::before {
@@ -158,8 +146,9 @@
             display: inline-block;
             width: 4px;
             height: 1.5rem;
-            background: linear-gradient(180deg, var(--primary), var(--primary-light));
+            background: var(--gradient-accent);
             border-radius: 2px;
+            margin-right: 0.75rem;
         }
 
         .impact-timeline {
@@ -230,10 +219,6 @@
             border-radius: 9999px;
             margin-top: 0.5rem;
         }
-
-        section#projects-impacts.mb-5 {
-            background: linear-gradient(135deg, var(--surface) 0%, #eff6ff 100%);
-        }
         
         .soft-card {
             background: var(--surface-elevated);
@@ -244,69 +229,61 @@
         }
         
         .soft-card:hover {
-            transform: translateY(-2px);
             box-shadow: var(--shadow-md);
             border-color: var(--border-hover);
         }
         
+        /* Hero - executive light style matching main site */
         .hero {
-            padding: 100px 0 70px;
-            background: linear-gradient(160deg, #0f172a 0%, #1a2744 50%, #1e3a5f 100%);
+            padding: 100px 0 60px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
             position: relative;
             overflow: hidden;
-            color: #e2e8f0;
-        }
-
-        .hero h1.display-5 {
-            color: #ffffff;
-        }
-
-        .hero p {
-            color: #cbd5e1;
-        }
-
-        .hero .kicker {
-            color: #60a5fa;
-        }
-
-        .hero .kicker::before {
-            background: linear-gradient(90deg, #60a5fa, #22d3ee);
-        }
-
-        .hero .pill {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.15);
-            color: #cbd5e1;
-        }
-
-        .hero .pill:hover {
-            background: rgba(96, 165, 250, 0.15);
-            border-color: rgba(96, 165, 250, 0.4);
-            color: #93c5fd;
+            color: var(--text);
         }
 
         .hero::before {
             content: '';
             position: absolute;
-            top: -40%;
-            right: -15%;
-            width: 700px;
-            height: 700px;
-            background: radial-gradient(circle, rgba(30, 64, 175, 0.15) 0%, transparent 60%);
-            border-radius: 50%;
-            pointer-events: none;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gradient-accent);
+            z-index: 1;
         }
 
         .hero::after {
-            content: '';
-            position: absolute;
-            bottom: -40%;
-            left: -15%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 60%);
-            border-radius: 50%;
-            pointer-events: none;
+            display: none;
+        }
+
+        .hero h1.display-5 {
+            color: var(--text);
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+        }
+
+        .hero .kicker {
+            color: var(--primary);
+        }
+
+        .hero .kicker::before {
+            background: var(--gradient-accent);
+        }
+
+        .hero .pill {
+            background: var(--primary-lighter);
+            border-color: rgba(30, 64, 175, 0.12);
+            color: var(--primary);
+        }
+
+        .hero .pill:hover {
+            background: rgba(30, 64, 175, 0.12);
+            border-color: var(--border-hover);
+            color: var(--primary);
         }
         
         .kicker {
@@ -326,7 +303,7 @@
             display: inline-block;
             width: 32px;
             height: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            background: var(--gradient-accent);
             border-radius: 1px;
         }
 
@@ -336,7 +313,7 @@
             font-size: 2.85rem;
             line-height: 1.15;
             color: var(--dark);
-            letter-spacing: -0.03em;
+            letter-spacing: -0.04em;
             margin-bottom: 1.25rem;
         }
         
@@ -370,48 +347,46 @@
         }
         
         .hero .soft-card {
-            background: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(12px);
+            background: var(--bg-secondary);
+            border-color: var(--border);
         }
 
         .hero .soft-card:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-hover);
         }
 
         .hero .soft-card h2,
         .hero .soft-card h3,
         .hero .soft-card h4,
         .hero .soft-card h5 {
-            color: #f1f5f9;
+            color: var(--text);
         }
 
         .hero .soft-card .text-muted {
-            color: #94a3b8 !important;
+            color: var(--text-muted) !important;
         }
 
         .hero .btn-outline-dark {
-            border-color: rgba(255, 255, 255, 0.3);
-            color: #e2e8f0;
-            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            background: transparent;
         }
 
         .hero .btn-outline-dark:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.5);
-            color: #ffffff;
+            background: var(--primary-lighter);
+            border-color: var(--border-hover);
+            color: var(--primary);
         }
 
         .quick-links a {
             display: flex;
             align-items: center;
             padding: 0.75rem 1rem;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: 0.625rem;
-            color: #e2e8f0;
+            color: var(--text);
             text-decoration: none;
             margin-bottom: 0.5rem;
             font-weight: 500;
@@ -420,10 +395,10 @@
         }
         
         .quick-links a:hover {
-            background: rgba(96, 165, 250, 0.15);
-            border-color: rgba(96, 165, 250, 0.3);
+            background: var(--primary-lighter);
+            border-color: var(--border-hover);
             transform: translateX(4px);
-            color: #93c5fd;
+            color: var(--primary);
         }
         
         .section-title {
@@ -443,38 +418,27 @@
             bottom: 0;
             left: 0;
             width: 48px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            height: 2px;
+            background: var(--gradient-accent);
             border-radius: 2px;
         }
 
         section.mb-5 {
             margin-bottom: 1.5rem !important;
-            padding: 1.5rem;
+            padding: 2rem;
             background: var(--surface);
             border-radius: var(--radius-lg);
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
         }
 
-        section#about.mb-5 {
-            background: linear-gradient(135deg, var(--surface) 0%, var(--primary-lighter) 100%);
-        }
-
-        section#research.mb-5 {
-            background: linear-gradient(135deg, var(--surface) 0%, #f0fdf4 100%);
-        }
-
-        section#speaking.mb-5 {
-            background: linear-gradient(135deg, var(--surface) 0%, var(--accent-lighter) 100%);
-        }
-
-        section#recognition.mb-5 {
-            background: linear-gradient(135deg, var(--surface) 0%, var(--warm-lighter) 100%);
-        }
-
+        section#about.mb-5,
+        section#projects-impacts.mb-5,
+        section#research.mb-5,
+        section#speaking.mb-5,
+        section#recognition.mb-5,
         section#blogs.mb-5 {
-            background: linear-gradient(135deg, var(--surface) 0%, var(--teal-lighter) 100%);
+            background: var(--surface);
         }
         
         .list-item {
@@ -512,28 +476,29 @@
             border-color: var(--border-hover);
         }
         
+        /* Footer - matching main site style */
         .site-footer {
-            background: var(--dark);
-            border-top: none;
-            padding: 2.5rem 0;
-            margin-top: 5rem;
-            color: #94a3b8;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            color: var(--text-secondary);
         }
 
         .site-footer .footer-left {
-            color: #cbd5e1;
+            color: var(--text);
         }
 
         .footer-nav a {
-            color: #94a3b8 !important;
+            color: var(--text-muted) !important;
         }
 
         .footer-nav a:hover {
-            color: #60a5fa !important;
+            color: var(--primary) !important;
         }
 
         .site-footer .footer-bottom {
-            color: #64748b !important;
+            color: var(--text-muted) !important;
         }
         
         .footer-nav a {
@@ -564,21 +529,21 @@
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 100%);
+            background: var(--gradient-accent);
             border: none;
             padding: 0.75rem 1.75rem;
-            border-radius: 0.625rem;
+            border-radius: 0.5rem;
             font-weight: 600;
             font-size: 0.875rem;
             color: white;
-            box-shadow: 0 4px 14px rgba(30, 64, 175, 0.35);
             transition: all 0.2s ease;
         }
 
         .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(30, 64, 175, 0.45);
-            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+            background: var(--gradient-accent);
+            filter: brightness(1.1);
         }
         
         .btn-outline-dark {
@@ -961,25 +926,25 @@
 
         /* Credentials Grid Section */
         .credentials-section {
-            margin: 4rem 0;
-            padding: 2.5rem;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #1e3a5f 100%);
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--bg-secondary);
             border-radius: var(--radius-lg);
-            border: none;
-            box-shadow: var(--shadow-lg);
-            color: #e2e8f0;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            color: var(--text);
         }
 
         .credentials-section .section-title {
-            color: #f1f5f9;
+            color: var(--dark);
         }
 
         .credentials-section .section-title::after {
-            background: linear-gradient(90deg, #60a5fa, #22d3ee);
+            background: var(--gradient-accent);
         }
 
         .credentials-section .text-muted {
-            color: #94a3b8 !important;
+            color: var(--text-muted) !important;
         }
 
         .credentials-grid {
@@ -995,20 +960,19 @@
             align-items: center;
             text-align: center;
             padding: 1.5rem 0.75rem;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: var(--surface);
+            border: 1px solid var(--border);
             border-radius: var(--radius);
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             text-decoration: none;
-            color: #e2e8f0;
+            color: var(--text);
         }
 
         .credential-item-grid:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-            border-color: rgba(96, 165, 250, 0.4);
-            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border-hover);
         }
 
         .credential-icon {
@@ -1018,21 +982,21 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: rgba(96, 165, 250, 0.15);
-            border-radius: 1.25rem;
+            background: var(--primary-lighter);
+            border-radius: var(--radius-lg);
             margin-bottom: 1rem;
             font-size: 4rem;
             transition: transform 0.3s ease;
         }
 
         .credential-item-grid:hover .credential-icon {
-            transform: scale(1.1);
+            transform: scale(1.05);
         }
 
         .credential-name {
             font-size: 0.6875rem;
             font-weight: 600;
-            color: #f1f5f9;
+            color: var(--text);
             line-height: 1.4;
             display: -webkit-box;
             -webkit-line-clamp: 2;
@@ -1045,7 +1009,7 @@
         .credential-category {
             font-size: 0.625rem;
             font-weight: 500;
-            color: #94a3b8;
+            color: var(--text-muted);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-top: 0.5rem;
@@ -1076,34 +1040,9 @@
             letter-spacing: -0.01em;
         }
 
-        .hero .soft-card h2.h5,
-        .hero .soft-card h3.h6 {
-            color: #f1f5f9;
-        }
-
         .soft-card p {
             color: var(--text-secondary);
             line-height: 1.8;
-        }
-
-        /* Colored left borders for variety */
-        section#research .soft-card:nth-child(1) {
-            border-left: 3px solid #10b981;
-        }
-        section#research .soft-card:nth-child(2) {
-            border-left: 3px solid #06b6d4;
-        }
-        section#speaking .soft-card:nth-child(1) {
-            border-left: 3px solid #0284c7;
-        }
-        section#speaking .soft-card:nth-child(2) {
-            border-left: 3px solid #0e7490;
-        }
-        section#judging .soft-card:nth-child(1) {
-            border-left: 3px solid var(--warm);
-        }
-        section#judging .soft-card:nth-child(2) {
-            border-left: 3px solid #ef4444;
         }
 
         /* Responsive adjustments */
@@ -1265,7 +1204,14 @@
     <header class="hero" id="home">
         <div class="container">
             <div class="row g-4 align-items-center">
-                <div class="col-lg-8">
+                <div class="col-lg-4 order-lg-2">
+                    <div class="soft-card p-4 text-center">
+                        <img src="../assets/images/sriram-profile.jpg?v=2" alt="Sriramprabhu Rajendran" class="profile-photo mb-3">
+                        <h2 class="h6 mb-1">Sriramprabhu Rajendran</h2>
+                        <p class="text-muted mb-0">Senior Engineering Leader - Software Engineering</p>
+                    </div>
+                </div>
+                <div class="col-lg-8 order-lg-1">
                     <div class="kicker">Generative AI • Cloud-Native Architectures • Enterprise Systems</div>
                     <h1 class="display-5">Engineering Secure AI and Architecting Cloud Systems</h1>
                     <p class="mb-4">
@@ -1288,18 +1234,6 @@
                         <span class="pill">Patent Holder</span>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="soft-card p-4 quick-links">
-                        <h2 class="h5 mb-2">Quick Links</h2>
-                        <p class="mb-3 text-muted">Professional Connect</p>
-                        <div class="d-grid gap-2">
-                            <a href="https://www.linkedin.com/in/rsri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                            <a href="https://github.com/sriramrajendran" target="_blank" rel="noopener noreferrer">GitHub</a>
-                            <a href="https://scholar.google.com/citations?user=OGYePQEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-                            <a href="https://orcid.org/0009-0009-6137-0877" target="_blank" rel="noopener noreferrer">ORCID</a>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </header>
@@ -1311,11 +1245,15 @@
         <section id="about" class="mb-5">
             <div class="row g-4 align-items-start">
                 <div class="col-lg-4">
-                    <div class="soft-card p-4 text-center">
-                        <img src="../assets/images/sriram-profile.jpg?v=2" alt="Sriramprabhu Rajendran" class="profile-photo mb-3">
-                        <h2 class="h6 mb-1">Sriramprabhu Rajendran</h2>
-                        <p class="text-muted mb-0">Senior Engineering Leader - Software Engineering</p>
-                        
+                    <div class="soft-card p-4 quick-links">
+                        <h2 class="h5 mb-2">Quick Links</h2>
+                        <p class="mb-3 text-muted">Professional Connect</p>
+                        <div class="d-grid gap-2">
+                            <a href="https://www.linkedin.com/in/rsri" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="https://github.com/sriramrajendran" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            <a href="https://scholar.google.com/citations?user=OGYePQEAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+                            <a href="https://orcid.org/0009-0009-6137-0877" target="_blank" rel="noopener noreferrer">ORCID</a>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-8">

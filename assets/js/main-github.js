@@ -99,6 +99,12 @@ function initializePageManager() {
         // Load the current page from PageManager
         pm.loadPage(pm.currentPage);
         
+        // Reveal main content now that the intended page has rendered
+        const mainContent = document.getElementById('main-content');
+        if (mainContent) {
+            mainContent.style.visibility = 'visible';
+        }
+        
         // Set initial active state based on current page
         const initialLink = document.getElementById(`nav-${pm.currentPage}`);
         if (initialLink) {
@@ -125,6 +131,11 @@ function initializePageManager() {
 }
 
 function createFallbackPageManager() {
+    // Reveal main content so it is not stuck hidden if PageManager failed
+    const mainContent = document.getElementById('main-content');
+    if (mainContent) {
+        mainContent.style.visibility = 'visible';
+    }
     window.pageManager = {
         loadPage: function(pageType) {
             const mainContent = document.getElementById('main-content');
