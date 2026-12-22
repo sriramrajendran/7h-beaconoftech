@@ -1,22 +1,17 @@
-/* Critical CSS for above-the-fold content - Optimized for performance */
+/* Critical CSS - Executive Design */
 :root {
-    /* Core color variables */
-    --primary: #3b82f6;
-    --secondary: #06b6d4;
-    --accent: #10b981;
+    --primary: #1e40af;
+    --secondary: #0e7490;
+    --accent: #0d6e5b;
     --bg: #ffffff;
-    --text: #1e293b;
-    --text-light: #475569;
+    --text: #0f172a;
+    --text-light: #334155;
     --border: #e2e8f0;
-    --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
-    --gradient-hero: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #f0fdf4 100%);
-    
-    /* Critical spacing */
+    --gradient-accent: linear-gradient(135deg, #1e40af 0%, #0d6e5b 100%);
     --space-4: 1rem;
+    --space-5: 1.25rem;
     --space-6: 1.5rem;
     --space-8: 2rem;
-    
-    /* Critical transitions */
     --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -28,27 +23,24 @@
 
 body {
     font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     line-height: 1.7;
-    background: var(--gradient-hero);
+    background: var(--bg);
     color: var(--text);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 }
 
-/* Layout structure */
 .app-layout {
     display: flex;
     min-height: 100vh;
 }
 
-/* Sidebar - critical for navigation */
 .sidebar {
-    width: 280px;
+    width: 260px;
     background: var(--bg);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
-    border-right: 1px solid var(--border);
+    box-shadow: 1px 0 0 var(--border);
     position: fixed;
     left: 0;
     top: 0;
@@ -75,7 +67,6 @@ body {
 .logo {
     width: 40px;
     height: 40px;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
 }
 
 .brand-text {
@@ -85,12 +76,11 @@ body {
     color: var(--text);
 }
 
-/* Main content area */
 .main-content {
     flex: 1;
-    margin-left: 280px;
-    padding: var(--space-4);
-    background: var(--gradient-hero);
+    margin-left: 260px;
+    padding: var(--space-6) var(--space-8);
+    background: var(--bg);
     min-height: 100vh;
 }
 
@@ -99,14 +89,25 @@ body {
     margin: 0 auto;
 }
 
-/* Header - critical for first impression */
 .premium-header {
     background: var(--bg);
     border-radius: 1rem;
-    padding: var(--space-4);
-    margin-bottom: var(--space-3);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+    padding: var(--space-5) var(--space-6);
+    margin-bottom: var(--space-6);
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06);
     border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.premium-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-accent);
 }
 
 .header-content {
@@ -127,24 +128,22 @@ body {
 .header-logo {
     width: 48px;
     height: 48px;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
 }
 
 .header-text h1 {
-    font-size: 2rem;
+    font-size: 1.75rem;
     font-weight: 800;
     font-family: 'Space Grotesk', sans-serif;
     color: var(--text);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.125rem;
 }
 
 .subtitle {
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     color: var(--text-light);
     font-weight: 500;
 }
 
-/* Welcome section - critical for LCP */
 .premium-welcome {
     margin-bottom: var(--space-8);
 }
@@ -153,8 +152,20 @@ body {
     background: var(--bg);
     border-radius: 1rem;
     padding: var(--space-8);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.06);
     border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--gradient-accent);
 }
 
 .welcome-content {
@@ -165,16 +176,17 @@ body {
 }
 
 .welcome-text h1 {
-    font-size: 3.5rem;
-    font-weight: 900;
+    font-size: 3rem;
+    font-weight: 800;
     font-family: 'Space Grotesk', sans-serif;
     color: var(--text);
     margin-bottom: var(--space-4);
     line-height: 1.1;
+    letter-spacing: -0.04em;
 }
 
 .welcome-description {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     color: var(--text-light);
     margin-bottom: var(--space-4);
     line-height: 1.6;
@@ -212,10 +224,9 @@ body {
 
 .btn:hover {
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
 }
 
-/* Mobile menu button */
 .mobile-menu-btn {
     display: none;
     width: 32px;
@@ -228,7 +239,6 @@ body {
     cursor: pointer;
 }
 
-/* Mobile responsiveness */
 @media (max-width: 767px) {
     .sidebar {
         transform: translateX(-100%);
@@ -249,7 +259,7 @@ body {
     }
     
     .welcome-text h1 {
-        font-size: 2.5rem;
+        font-size: 2.25rem;
     }
     
     .welcome-actions {
@@ -265,7 +275,6 @@ body {
     }
 }
 
-/* Skip to content for accessibility */
 .skip-to-content {
     position: absolute;
     top: -40px;

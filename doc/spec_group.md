@@ -17,24 +17,17 @@ Now, Need grouping to be done under these  major sections:
 - About
 - Mentoring and Coaching
    - Projects and Impacts (new section - add these details)
-                    Year	Firm	Code words	Media	Impact
-            2025	Capital One Core modernization	Mordenize core	"https://aws.amazon.com/solutions/case-studies/innovators/capital-one/
-            https://www.autofinancenews.net/allposts/technology/capital-one-looks-to-raise-the-bar-on-technology"	"- Exiting mainframe and migration of core to microservices & cloud native platform;
+                    Year	Project	Code words	Media	Impact
+            2025	Core modernization	Modernize core	"https://www.vertexuxstudio.com/case-studies/transforming-auto-finance"	"- Exiting mainframe and migration of core to microservices and cloud-native platform;
             - $8M YoY"
-            2024	Capital One Auto  payments tech modernization	Payments mordenization	"https://aws.amazon.com/solutions/case-studies/innovators/capital-one/
-            https://www.vertexuxstudio.com/case-studies/transforming-auto-finance
-
-            https://www.ciodive.com/news/capital-one-tech-modernization-discover-card-integration/738009
-            https://www.autofinancenews.net/allposts/technology/capital-ones-tech-stack-drives-growth-opportunities/?utm_source=chatgpt.com"	"- Auto portfolio customer base migrated to new payments platform, allowing real time payments to be built on the platform;
+            2024	Auto payments tech modernization	Payments modernization	"https://www.vertexuxstudio.com/case-studies/transforming-auto-finance"	"- Auto portfolio customer base migrated to new payments platform, allowing real time payments to be built on the platform;
             - faster clearing savings
             - $10M YoY"
-            2019	Capital One Auto Debit cards	"Debit cards;
+            2019	Debit cards	"Debit cards;
             Vendor payments"		"- Debit card processing for auto loan payments
             - Establishing platform for vendor payments;
             - $6M YoY"
-            2018	Capital One Auto  Cloud migration	Cloud migration	"https://www.forbes.com/sites/oracle/2018/11/14/how-capital-one-became-the-first-us-bank-to-go-all-in-on-the-public-cloud/
-            https://www.capitalone.com/tech/cloud/
-            https://aws.amazon.com/blogs/industries/capital-one-brings-sustainability-to-its-cloud-migration/"	"- Data center exit and 100% vesting into cloud;
+            2018	Cloud migration	Cloud migration		"- Data center exit and 100% vesting into cloud;
             - Strategic pivot;
             - Resiliency improvements;
             "

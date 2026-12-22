@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tech Blog by Sriramprabhu Rajendran (Sriram Rajendran) | BeaconOfTech</title>
-    <meta name="description" content="Tech blog by Sriramprabhu Rajendran (Sriram Rajendran) — articles on Generative AI, software architecture, cloud computing, microservices, and digital transformation. Insights from a Senior Engineering Leader with 20+ years of experience.">
+    <meta name="description" content="Tech blog by Sriramprabhu Rajendran (Sriram Rajendran) - articles on Generative AI, software architecture, cloud computing, microservices, and digital transformation. Insights from a Senior Engineering Leader with 20+ years of experience.">
     <meta name="keywords" content="Sriramprabhu Rajendran, Sriram Rajendran, tech blog, Generative AI, software architecture, cloud computing, microservices, AWS, digital transformation, BeaconOfTech">
     <meta name="author" content="Sriramprabhu Rajendran">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -94,35 +94,35 @@
       gtag('js', new Date());
       gtag('config', 'G-FZZ8N29R9Q');
     </script>
-    <!-- SPA detects tech-blog.html via pages.js detectCurrentPage() — no URL manipulation needed -->
+    <!-- SPA detects tech-blog.html via pages.js detectCurrentPage() - no URL manipulation needed -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
     <meta name="theme-color" content="#2563eb">
     <style>
         :root {
-            --primary: #3b82f6; --secondary: #06b6d4; --accent: #10b981;
-            --bg: #ffffff; --text: #1e293b; --text-light: #475569; --border: #e2e8f0;
-            --gradient-accent: linear-gradient(135deg, #3b82f6 0%, #10b981 100%);
-            --gradient-hero: linear-gradient(135deg, #f0f9ff 0%, #ffffff 50%, #f0fdf4 100%);
+            --primary: #1e40af; --secondary: #0e7490; --accent: #0d6e5b;
+            --bg: #ffffff; --text: #0f172a; --text-light: #334155; --border: #e2e8f0;
+            --gradient-accent: linear-gradient(135deg, #1e40af 0%, #0d6e5b 100%);
             --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem;
             --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.7; background: var(--gradient-hero); color: var(--text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+        body { font-family: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.7; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
         .app-layout { display: flex; min-height: 100vh; }
-        .sidebar { width: 280px; background: var(--bg); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.04); border-right: 1px solid var(--border); position: fixed; left: 0; top: 0; height: 100vh; z-index: 1000; transition: transform var(--transition-fast); }
+        .sidebar { width: 260px; background: var(--bg); box-shadow: 1px 0 0 var(--border); position: fixed; left: 0; top: 0; height: 100vh; z-index: 1000; transition: transform var(--transition-fast); }
         .sidebar.hidden { transform: translateX(-100%); }
         .sidebar-header { padding: var(--space-6) var(--space-5); border-bottom: 1px solid var(--border); }
         .logo-container { display: flex; align-items: center; gap: var(--space-4); }
-        .logo { width: 40px; height: 40px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
+        .logo { width: 40px; height: 40px; }
         .brand-text { font-size: 1rem; font-weight: 700; font-family: 'Space Grotesk', sans-serif; color: var(--text); }
-        .main-content { flex: 1; margin-left: 280px; padding: var(--space-8); background: var(--gradient-hero); min-height: 100vh; }
+        .main-content { flex: 1; margin-left: 260px; padding: var(--space-6) var(--space-8); background: var(--bg); min-height: 100vh; }
         .container { max-width: 1400px; margin: 0 auto; }
-        .premium-header { background: var(--bg); border-radius: 1rem; padding: var(--space-8); margin-bottom: var(--space-8); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.04); border: 1px solid var(--border); }
+        .premium-header { background: var(--bg); border-radius: 1rem; padding: var(--space-5) var(--space-6); margin-bottom: var(--space-6); box-shadow: 0 4px 6px -1px rgba(15,23,42,0.06); border: 1px solid var(--border); position: relative; overflow: hidden; }
+        .premium-header::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--gradient-accent); }
         .header-content { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); }
         .header-brand { display: flex; align-items: center; gap: var(--space-4); text-decoration: none; color: inherit; }
-        .header-logo { width: 48px; height: 48px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15)); }
-        .header-text h1 { font-size: 2rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif; color: var(--text); margin-bottom: 0.25rem; }
-        .subtitle { font-size: 0.95rem; color: var(--text-light); font-weight: 500; }
+        .header-logo { width: 48px; height: 48px; }
+        .header-text h1 { font-size: 1.75rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif; color: var(--text); margin-bottom: 0.125rem; }
+        .subtitle { font-size: 0.875rem; color: var(--text-light); font-weight: 500; }
         .mobile-menu-btn { display: none; width: 32px; height: 32px; border: 1px solid var(--border); background: var(--bg); border-radius: 0.375rem; align-items: center; justify-content: center; cursor: pointer; }
         @media (max-width: 767px) {
             .sidebar { transform: translateX(-100%); }
@@ -318,11 +318,7 @@
                                     <span class="status-text">S&P 500: 4,783.45 <span class="positive">+0.82%</span></span>
                                 </div>
                             </div>
-                            <div class="theme-toggle">
-                                <button class="theme-btn header-btn" id="themeToggle" aria-label="Toggle theme">
-                                    <i data-lucide="sun" class="icon"></i>
-                                </button>
-                            </div>
+                            <!-- Theme toggle removed - light mode only -->
                         </div>
                     </div>
                 </header>

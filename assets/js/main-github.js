@@ -142,12 +142,6 @@ function createFallbackPageManager() {
 
 // Initialize premium features
 function initializePremiumFeatures() {
-    // Theme toggle
-    const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) {
-        themeToggle.addEventListener('click', toggleTheme);
-    }
-    
     // Mobile menu toggle
     const mobileMenuBtn = document.getElementById('mobileMenuBtn');
     if (mobileMenuBtn) {
@@ -169,46 +163,6 @@ function initializePremiumFeatures() {
     // Modal event handlers
     setupESCKeyHandler();
     setupModalClickOutsideHandler();
-}
-
-// Theme toggle functionality
-function toggleTheme() {
-    const body = document.body;
-    const themeBtn = document.getElementById('themeToggle');
-    const icon = themeBtn?.querySelector('.icon');
-    
-    body.classList.toggle('dark-theme');
-    
-    if (body.classList.contains('dark-theme')) {
-        localStorage.setItem('theme', 'dark');
-        if (icon) {
-            icon.setAttribute('data-lucide', 'moon');
-        }
-    } else {
-        localStorage.setItem('theme', 'light');
-        if (icon) {
-            icon.setAttribute('data-lucide', 'sun');
-        }
-    }
-    
-    // Reinitialize Lucide icons
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    }
-}
-
-// Load saved theme
-function loadSavedTheme() {
-    const savedTheme = localStorage.getItem('theme');
-    const themeBtn = document.getElementById('themeToggle');
-    const icon = themeBtn?.querySelector('.icon');
-    
-    if (savedTheme === 'dark') {
-        document.body.classList.add('dark-theme');
-        if (icon) {
-            icon.setAttribute('data-lucide', 'moon');
-        }
-    }
 }
 
 // Mobile menu toggle
@@ -853,9 +807,6 @@ function displayPortfolioResults(data, container) {
         lucide.createIcons();
     }
 }
-
-// Load saved theme on page load
-document.addEventListener('DOMContentLoaded', loadSavedTheme);
 
 // Market data functionality
 class MarketDataService {
