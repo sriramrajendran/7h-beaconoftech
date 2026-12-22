@@ -97,12 +97,14 @@ function initializePageManager() {
         pm.detectCurrentPage();
         
         // Load the current page from PageManager
-        pm.loadPage(pm.currentPage);
-        
-        // Reveal main content now that the intended page has rendered
-        const mainContent = document.getElementById('main-content');
-        if (mainContent) {
-            mainContent.style.visibility = 'visible';
+        try {
+            pm.loadPage(pm.currentPage);
+        } finally {
+            // Reveal main content now that the intended page has rendered
+            const mainContent = document.getElementById('main-content');
+            if (mainContent) {
+                mainContent.style.visibility = 'visible';
+            }
         }
         
         // Set initial active state based on current page

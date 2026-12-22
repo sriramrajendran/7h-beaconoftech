@@ -256,6 +256,7 @@
         /* Hide main content until JS loads the intended page to prevent flash of default content */
         #main-content { visibility: hidden; }
     </style>
+    <noscript><style>#main-content { visibility: visible; }</style></noscript>
     
     <!-- Non-critical CSS loaded asynchronously -->
     <link rel="preload" href="assets/css/style.css?v=2&t=202609140308" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -632,6 +633,14 @@
                     window.projectsModule = new ProjectsModule();
                 }
             }, 100);
+
+            // Failsafe: reveal main content if the page manager never did
+            setTimeout(() => {
+                const mainContent = document.getElementById('main-content');
+                if (mainContent && getComputedStyle(mainContent).visibility !== 'visible') {
+                    mainContent.style.visibility = 'visible';
+                }
+            }, 2000);
         });
     </script>
     
