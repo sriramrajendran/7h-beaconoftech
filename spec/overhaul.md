@@ -23,3 +23,18 @@ Creartively enhance the content and exhibits (photos, certificates, etc.), to en
         🚫 Not Financial Advice
         📚 Purpose
 - Ensure no where Capitalone references are mentioned
+
+## Exhibits enhancement
+- Enhance the exhibits sections to be more engaging and professional
+- Bring carasoul effect to the exhibits section as you see fit per category
+    - University Judging
+    - Judging (conferences)
+    - Conference Presentations
+    - Speaking Engagements
+    - Publications
+    - Patents
+    - Media Coverage
+    - Blog Posts
+    - Memberships
+
+Apply this mechanism to all "Credentials and Gallery" sections and the bottom "Credentials" section

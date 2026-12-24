@@ -808,7 +808,7 @@
             background: rgba(30, 64, 175, 0.4);
         }
 
-        .carousel-item {
+        .exhibit-card {
             flex: 0 0 auto;
             scroll-snap-align: start;
             width: 300px;
@@ -818,18 +818,18 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .carousel-item:hover {
+        .exhibit-card:hover {
             transform: scale(1.02);
             box-shadow: var(--shadow-md);
         }
 
-        .carousel-item img {
+        .exhibit-card img {
             width: 100%;
             height: 200px;
             object-fit: cover;
         }
 
-        .carousel-item .pdf-placeholder {
+        .exhibit-card .pdf-placeholder {
             width: 100%;
             height: 200px;
             display: flex;
@@ -840,19 +840,19 @@
             padding: 2rem;
         }
 
-        .carousel-item .pdf-placeholder span {
+        .exhibit-card .pdf-placeholder span {
             font-size: 3rem;
             margin-bottom: 0.5rem;
         }
 
-        .carousel-item-caption {
+        .exhibit-card-caption {
             padding: 1rem;
             font-size: 0.8125rem;
             color: var(--text);
             font-weight: 500;
         }
 
-        .carousel-item-link {
+        .exhibit-card-link {
             display: block;
             padding: 0.75rem;
             text-align: center;
@@ -864,7 +864,7 @@
             transition: background 0.2s ease;
         }
 
-        .carousel-item-link:hover {
+        .exhibit-card-link:hover {
             background: rgba(30, 64, 175, 0.15);
         }
 
@@ -1006,6 +1006,70 @@
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-top: 0.5rem;
+        }
+
+        /* Carousel Category Sections */
+        .carousel-category-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .carousel-category-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .carousel-category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .carousel-category-icon {
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .carousel-category-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--dark);
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .carousel-category-count {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.6rem;
+            background: var(--primary-lighter);
+            border: 1px solid rgba(30, 64, 175, 0.12);
+            border-radius: 9999px;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-left: auto;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-category-header {
+                gap: 0.5rem;
+            }
+
+            .carousel-category-icon {
+                font-size: 1.25rem;
+            }
+
+            .carousel-category-title {
+                font-size: 0.9375rem;
+            }
+
+            .carousel-category-count {
+                font-size: 0.625rem;
+                padding: 0.15rem 0.5rem;
+            }
         }
 
         /* Fade-in animation for sections */
@@ -1776,9 +1840,9 @@
         <!-- Credentials Section -->
         <section id="credentials" class="credentials-section">
             <h2 class="section-title">Credentials</h2>
-            <p class="text-muted mb-4">Browse all certificates, patents, speaking engagements, and recognitions</p>
-            <div class="credentials-grid" id="credentialsGrid">
-                <!-- Dynamic credentials will be loaded here -->
+            <p class="text-muted mb-4">Browse certificates, patents, speaking engagements, and recognitions by category</p>
+            <div id="credentialsGrid">
+                <!-- Dynamic carousel categories will be loaded here -->
             </div>
         </section>
 
@@ -1792,8 +1856,8 @@
                 <button class="modal-close-custom" onclick="closeModal()">&times;</button>
             </div>
             <div id="modalBody" class="modal-body-custom">
-                <div class="modal-grid" id="modalGrid">
-                    <!-- Dynamic content will be loaded here -->
+                <div id="modalGrid">
+                    <!-- Dynamic carousel content will be loaded here -->
                 </div>
             </div>
         </div>
@@ -1971,15 +2035,26 @@
             // Define folder path for credentials
             const credentialsPath = `../assets/credentials/${section}/`;
 
-            // Load files dynamically
-            await loadFilesFromFolder(credentialsPath, 'Credentials', modalGrid);
+            // Section-specific labels for carousel group headers
+            const sectionLabels = {
+                'research': 'Research & Publications',
+                'patents': 'Patents',
+                'speaking': 'Speaking Engagements',
+                'judging': 'Judging & Mentoring',
+                'recognition': 'Memberships',
+                'volunteering': 'Volunteering & Mentorship',
+                'media': 'Media Coverage'
+            };
+
+            // Load files dynamically as carousels
+            await loadFilesFromFolder(credentialsPath, sectionLabels[section] || 'Credentials', modalGrid);
 
             // Show modal
             modal.classList.add('show');
             document.body.style.overflow = 'hidden';
         }
 
-        // Function to dynamically load files from a folder
+        // Function to dynamically load files from a folder as carousels grouped by subcategory
         async function loadFilesFromFolder(folderPath, sectionLabel, container) {
             const supportedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf'];
             const files = [];
@@ -1990,7 +2065,6 @@
                 files.push(...manifestFiles);
             } else {
                 // Fallback: Try to load files with numeric naming convention (1.jpg, 2.jpg, etc.)
-                // Stop checking once we find a gap (no file exists for a number)
                 for (let i = 1; i <= 100; i++) {
                     let foundForNumber = false;
                     for (const ext of supportedExtensions) {
@@ -2003,65 +2077,48 @@
                                 caption: `${sectionLabel} ${i}`
                             });
                             foundForNumber = true;
-                            break; // Move to next number if this extension exists
+                            break;
                         }
                     }
-                    // If no file found for this number, stop checking higher numbers
-                    if (!foundForNumber && i > 1) {
-                        break;
-                    }
+                    if (!foundForNumber && i > 1) break;
                 }
             }
 
             if (files.length > 0) {
-                // Full-width grid layout (no section label)
-                const gridDiv = document.createElement('div');
-                gridDiv.style.display = 'grid';
-                gridDiv.style.gridTemplateColumns = 'repeat(auto-fill, minmax(500px, 1fr))';
-                gridDiv.style.gap = '2rem';
-
+                // Group files by subcategory (fall back to sectionLabel if no subcategory)
+                const groups = {};
                 files.forEach(file => {
-                    const itemDiv = document.createElement('div');
-                    itemDiv.style.border = '1px solid rgba(0,0,0,0.1)';
-                    itemDiv.style.borderRadius = '0.75rem';
-                    itemDiv.style.overflow = 'hidden';
+                    const key = file.subcategory || sectionLabel;
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(file);
+                });
 
-                    if (file.type === 'video') {
-                        const videoId = file.src.match(/[?&]v=([^&]+)/)?.[1] || '';
-                        itemDiv.innerHTML = `
-                            <iframe width="100%" height="450" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="background:#000;"></iframe>
-                            <div style="padding:1rem;font-size:1rem;font-weight:500;color:#1e293b;">${file.caption}</div>
-                        `;
-                    } else if (file.type === 'image') {
-                        itemDiv.innerHTML = `
-                            <img src="${file.src}" alt="${file.caption}" style="width:100%;height:450px;object-fit:contain;background:#f8fafc;" onerror="this.parentElement.style.display='none'">
-                            <div style="padding:1rem;font-size:1rem;font-weight:500;color:#1e293b;">${file.caption}</div>
-                        `;
-                    } else if (file.type === 'pdf') {
-                        const canvasId = `pdf-canvas-${Math.random().toString(36).substr(2, 9)}`;
-                        itemDiv.innerHTML = `
-                            <div style="width:100%;height:600px;overflow-y:auto;background:#525659;" id="${canvasId}-container"></div>
-                            <div style="padding:1rem;font-size:1rem;font-weight:500;color:#1e293b;">${file.caption}
-                                <a href="${file.src}" target="_blank" style="margin-left:1rem;font-size:0.875rem;color:#2563eb;text-decoration:none;">Open in new tab ↗</a>
+                for (const [groupLabel, groupFiles] of Object.entries(groups)) {
+                    const trackId = `modal-carousel-${groupLabel.replace(/\s+/g, '-').toLowerCase()}-${Math.random().toString(36).substr(2, 5)}`;
+
+                    const section = document.createElement('div');
+                    section.className = 'carousel-category-section';
+                    section.innerHTML = `
+                        <div class="carousel-category-header">
+                            <h3 class="carousel-category-title">${groupLabel}</h3>
+                            <span class="carousel-category-count">${groupFiles.length} item${groupFiles.length !== 1 ? 's' : ''}</span>
+                        </div>
+                        <div class="carousel-container">
+                            <div class="carousel-track" id="${trackId}">
+                                ${groupFiles.map(file => buildCarouselItemHTML(file)).join('')}
                             </div>
-                        `;
-                        itemDiv.dataset.pdfSrc = file.src;
-                        itemDiv.dataset.pdfContainer = `${canvasId}-container`;
-                    }
-
-                    gridDiv.appendChild(itemDiv);
-                });
-
-                container.appendChild(gridDiv);
-
-                // Render PDFs after elements are in the DOM
-                container.querySelectorAll('[data-pdf-src]').forEach(el => {
-                    renderPdf(el.dataset.pdfSrc, el.dataset.pdfContainer);
-                });
+                            <div class="carousel-nav">
+                                <button onclick="scrollCarousel('${trackId}', -640)">&#8592; Previous</button>
+                                <button onclick="scrollCarousel('${trackId}', 640)">Next &#8594;</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(section);
+                }
             } else {
                 const emptyDiv = document.createElement('div');
                 emptyDiv.className = 'empty-state';
-                emptyDiv.innerHTML = '<span>📁</span><div>No files found in this section</div>';
+                emptyDiv.innerHTML = '<span>&#128193;</span><div>No files found in this section</div>';
                 container.appendChild(emptyDiv);
             }
         }
@@ -2162,52 +2219,99 @@
             await loadCredentialsGrid();
         });
 
-        // Load credentials into grid
+        // Build a single carousel item HTML
+        function buildCarouselItemHTML(file) {
+            if (file.type === 'video') {
+                return `
+                    <div class="exhibit-card">
+                        <div class="pdf-placeholder" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                            <span>&#9654;&#65039;</span>
+                            <small style="color:white;font-weight:500;">Video</small>
+                        </div>
+                        <div class="exhibit-card-caption">${file.caption}</div>
+                        <a href="${file.src}" target="_blank" rel="noopener noreferrer" class="exhibit-card-link">Watch Video</a>
+                    </div>
+                `;
+            } else if (file.type === 'image') {
+                return `
+                    <div class="exhibit-card">
+                        <img src="${file.src}" alt="${file.caption}" loading="lazy" onerror="this.outerHTML='<div class=\\'pdf-placeholder\\'><span>&#128444;&#65039;</span></div>'">
+                        <div class="exhibit-card-caption">${file.caption}</div>
+                        <a href="${file.src}" target="_blank" rel="noopener noreferrer" class="exhibit-card-link">View Full Size</a>
+                    </div>
+                `;
+            } else {
+                return `
+                    <div class="exhibit-card">
+                        <div class="pdf-placeholder">
+                            <span>&#128196;</span>
+                            <small style="color:var(--primary);font-weight:500;">PDF Document</small>
+                        </div>
+                        <div class="exhibit-card-caption">${file.caption}</div>
+                        <a href="${file.src}" target="_blank" rel="noopener noreferrer" class="exhibit-card-link">Open Document</a>
+                    </div>
+                `;
+            }
+        }
+
+        // Load credentials into categorized carousels
         async function loadCredentialsGrid() {
-            const grid = document.getElementById('credentialsGrid');
-            const categories = ['research', 'patents', 'speaking', 'judging', 'recognition', 'volunteering', 'media'];
-            
-            for (const category of categories) {
-                const folderPath = `../assets/credentials/${category}/`;
-                const files = await loadFromManifest(folderPath);
-                
-                files.forEach(file => {
-                    const item = document.createElement('a');
-                    item.className = 'credential-item-grid';
-                    item.href = file.src;
-                    item.target = '_blank';
-                    item.rel = 'noopener noreferrer';
-                    
-                    const categoryLabel = category.charAt(0).toUpperCase() + category.slice(1);
-                    
-                    if (file.type === 'video') {
-                        item.href = file.src;
-                        item.innerHTML = `
-                            <div class="credential-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
-                                ▶️
-                            </div>
-                            <div class="credential-name">${file.caption}</div>
-                            <div class="credential-category">${categoryLabel}</div>
-                        `;
-                    } else if (file.type === 'image') {
-                        item.innerHTML = `
-                            <img src="${file.src}" alt="${file.caption}" class="credential-icon" style="object-fit: cover;" onerror="this.outerHTML='<div class=\\'credential-icon\\'>🖼️</div>'">
-                            <div class="credential-name">${file.caption}</div>
-                            <div class="credential-category">${categoryLabel}</div>
-                        `;
-                    } else {
-                        // For PDFs and other types, show a styled icon
-                        item.innerHTML = `
-                            <div class="credential-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); font-size: 1.5rem;">
-                                📄
-                            </div>
-                            <div class="credential-name">${file.caption}</div>
-                            <div class="credential-category">${categoryLabel}</div>
-                        `;
-                    }
-                    
-                    grid.appendChild(item);
-                });
+            const container = document.getElementById('credentialsGrid');
+            container.innerHTML = '';
+
+            // Define display categories with folder source, optional subcategory filter, label, and icon
+            const displayCategories = [
+                { folder: 'judging', subcategory: 'University Judging', label: 'University Judging', icon: '&#127891;' },
+                { folder: 'judging', subcategory: 'Industry Judging', label: 'Industry Judging', icon: '&#9878;&#65039;' },
+                { folder: 'speaking', subcategory: null, label: 'Speaking Engagements', icon: '&#127908;' },
+                { folder: 'research', subcategory: 'Conference Presentations', label: 'Conference Presentations', icon: '&#128202;' },
+                { folder: 'research', subcategory: 'Publications', label: 'Judging - Research Peer Review', icon: '&#128196;' },
+                { folder: 'patents', subcategory: null, label: 'Patents', icon: '&#128161;' },
+                { folder: 'recognition', subcategory: null, label: 'Memberships', icon: '&#127941;' },
+                { folder: 'volunteering', subcategory: null, label: 'Volunteering & Mentorship', icon: '&#129309;' },
+                { folder: 'media', subcategory: null, label: 'Media Coverage', icon: '&#128240;' }
+            ];
+
+            // Cache manifest results per folder to avoid duplicate fetches
+            const manifestCache = {};
+
+            for (const cat of displayCategories) {
+                // Load manifest once per folder
+                if (!manifestCache[cat.folder]) {
+                    const folderPath = `../assets/credentials/${cat.folder}/`;
+                    manifestCache[cat.folder] = { files: await loadFromManifest(folderPath), folderPath };
+                }
+
+                const { files } = manifestCache[cat.folder];
+                // Filter by subcategory if specified
+                const filtered = cat.subcategory
+                    ? files.filter(f => f.subcategory === cat.subcategory)
+                    : files;
+
+                if (filtered.length === 0) continue;
+
+                const trackId = `carousel-track-${cat.folder}-${(cat.subcategory || 'all').replace(/\s+/g, '-').toLowerCase()}`;
+
+                const section = document.createElement('div');
+                section.className = 'carousel-category-section';
+                section.innerHTML = `
+                    <div class="carousel-category-header">
+                        <span class="carousel-category-icon">${cat.icon}</span>
+                        <h3 class="carousel-category-title">${cat.label}</h3>
+                        <span class="carousel-category-count">${filtered.length} item${filtered.length !== 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="${trackId}">
+                            ${filtered.map(file => buildCarouselItemHTML(file)).join('')}
+                        </div>
+                        <div class="carousel-nav">
+                            <button onclick="scrollCarousel('${trackId}', -640)">&#8592; Previous</button>
+                            <button onclick="scrollCarousel('${trackId}', 640)">Next &#8594;</button>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(section);
             }
         }
     </script>
