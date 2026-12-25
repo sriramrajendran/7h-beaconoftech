@@ -669,7 +669,16 @@ class AuthorModule {
                                 <span class="publication-source">ADPList</span>
                                 <span>Active mentor for engineering and technology professionals <a href="https://adplist.org/mentors/sriramprabhu-rajendran-moxrqalw" target="_blank" rel="noopener">View Profile</a></span>
                             </div>
+                            <div class="publication-item">
+                                <span class="publication-source">Expertise</span>
+                                <span>Engineering, AI, Data Science, AI/ML Engineering, Generative AI</span>
+                            </div>
+                            <div class="publication-item">
+                                <span class="publication-source">Session</span>
+                                <span>Being Successful In Engineering Roles - Career development, Staff/Principal growth, engineering leadership</span>
+                            </div>
                         </div>
+
                     </div>
                 </div>
             </div>
