@@ -678,7 +678,6 @@ class AuthorModule {
                                 <span>Being Successful In Engineering Roles - Career development, Staff/Principal growth, engineering leadership</span>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </div>
